@@ -69,3 +69,17 @@ Source: **Neon (neondb.public)** via **Context Flow**. Plant HZL_DEMO_01, ZSPR/Z
 
 ## Caveats
 - Single 365-day holdout; only 2 intermittent series; out-of-sample band coverage 73.4%. Safety stock uses z x sqrt(LT x var + d^2 x var_LT) with * service levels (HZL to confirm).
+
+## T3 Insights parts 6-10 (criticality, alerts, MRP, ROP review, duplicates)
+
+Source: Neon (neondb.public) via Context Flow, derived from the published files. Owners, channels and recipients: Simulated - not connected.
+
+| File | Rows | Result |
+|---|---|---|
+| criticality.json | 97 | H 23, M 29, L 45 (score 0-100: material 30, equipment 20, stock-out risk 25, cover vs lead time 15, shutdown 10; cut-offs assumed*) |
+| alerts.json | 170 | Critical 17, High 60, Medium 81, Low 12; Rule vs Prediction labelled; no overdue-PR alerts because the source holds no open PRs |
+| mrp_eligibility.json | 97 | Eligible 70, Manual 27 (used in >=9 of 12 months of 2025 and active) |
+| rop_review.json | 97 | 91 Needs review (75 ROP and 85 SS differences >10%), 1 within 10%, 5 no stock row |
+| duplicates.json | 20 | pairs scored >=80 inside a group, all Needs review |
+
+20 self-checks (t3_*) pass; scripts/validate.py passes (42 files). Scripts: scripts/t3/p6..p10 and finalize_p6_10.py. Suggested ROP/SS are predictions from the 2026 forecast; obsolete, non-moving and no-movement items suggest 0 and are listed for review. Parts 1-5 are not yet on this branch.
