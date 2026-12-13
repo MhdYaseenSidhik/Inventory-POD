@@ -6,6 +6,7 @@ import { DataTable } from '../components/DataTable';
 import { Backtest, Badge, Grid, Note, Panel, Screen, Tile } from '../components/ui';
 import { inr, inrFull, pct, qty } from '../data/format';
 import { sum } from '../data/selectors';
+import { IntervalCoverage } from '../components/IntervalCoverage';
 import type { Row } from '../data/types';
 
 const H = (h: string) => ({ '2026-03-31': '31 Mar 2026', '2026-06-30': '30 Jun 2026', '2026-12-31': '31 Dec 2026' }[h] ?? h);
@@ -64,6 +65,7 @@ function Body({ fc, hold, series, cmp, adj, req, shut }: { fc: Row[]; hold: Row[
           { key: 'section', label: 'Section' }, { key: 'dimension', label: 'By' }, { key: 'value', label: 'Value' }, { key: 'method', label: 'Method' },
           { key: 'wape', label: 'WAPE', num: true, fmt: (v) => pct(v, 1, true) }, { key: 'bias', label: 'Bias', num: true, fmt: (v) => pct(v, 1, true) }, { key: 'rmse', label: 'RMSE', num: true, fmt: (v) => (v == null ? 'n/a' : v.toFixed(2)) }]} max={12} />
       </Panel>
+      <IntervalCoverage />
       <Panel title="Requirement forecast (adjusted forecast + projects)" note="gross = forecast + project; net = max(0, gross + safety stock - stock - open PO due). INR. Follows the filters; no-stock codes excluded.">
         <DataTable name="requirement_totals" rows={reqBy} cols={[{ key: 'horizon', label: 'To' }, { key: 'items', label: 'Materials', num: true },
           { key: 'gross', label: 'Gross', num: true, fmt: inr, title: (v) => inrFull(v) }, { key: 'net', label: 'Net', num: true, fmt: inr, title: (v) => inrFull(v) }]} />
