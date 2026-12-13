@@ -1,0 +1,32 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  body { background: var(--bg); color: var(--text); font-size: var(--text-sm); line-height: var(--lh-body); margin: 0; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 h-c-md px-3 rounded-sm border border-line-strong bg-surface text-ink text-sm font-medium cursor-pointer transition-colors hover:bg-surface-2 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply bg-accent border-accent text-on-accent hover:bg-accent-hover; }
+  .btn-ghost { @apply border-transparent bg-transparent hover:bg-surface-2; }
+  .btn-sm { @apply h-c-sm px-2 text-xs; }
+  .field { @apply h-c-md px-2 rounded-sm border border-line-strong bg-surface text-ink text-sm w-full min-w-0; }
+  .card { @apply bg-surface border border-line rounded-md shadow-1; }
+  .chip { @apply inline-flex items-center gap-1 px-2 rounded-sm text-xs font-medium border border-line bg-surface-2 text-muted whitespace-nowrap; }
+  .chip-accent { @apply bg-accent-soft text-accent border-transparent; }
+  .chip-success { @apply bg-success-soft text-success border-transparent; }
+  .chip-warning { @apply bg-warning-soft text-warning border-transparent; }
+  .chip-danger { @apply bg-danger-soft text-danger border-transparent; }
+  .chip-info { @apply bg-info-soft text-info border-transparent; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}
