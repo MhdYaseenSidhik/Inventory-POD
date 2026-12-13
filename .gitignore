@@ -7,3 +7,6 @@ node_modules/
 raw/
 scoring/
 .venv-test/
+dist/
+node_modules/
+src/__entry.ts

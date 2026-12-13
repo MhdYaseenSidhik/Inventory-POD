@@ -83,3 +83,45 @@ Source: Neon (neondb.public) via Context Flow, derived from the published files.
 | duplicates.json | 20 | pairs scored >=80 inside a group, all Needs review |
 
 20 self-checks (t3_*) pass; scripts/validate.py passes (42 files). Scripts: scripts/t3/p6..p10 and finalize_p6_10.py. Suggested ROP/SS are predictions from the 2026 forecast; obsolete, non-moving and no-movement items suggest 0 and are listed for review. Parts 1-5 are not yet on this branch.
+
+# REPORT - T4 Dashboard and verification (S-1 QA)
+
+**Status: verification NOT completed - blocked by the sandbox, not by the product.** The sandbox process table is full of dead child processes, so every `fork` fails ("Resource temporarily unavailable"): no shell, git, npm, Vite, vitest or Chromium could start in this run. This section was committed through the GitHub API. Nothing below is claimed as passed unless it was read back from GitHub or reported by the T4 build.
+
+## Links
+| Item | Value |
+|---|---|
+| T1 PR | https://github.com/MhdYaseenSidhik/Inventory-POD/pull/1 |
+| T2 PR (stacked on T1) | https://github.com/MhdYaseenSidhik/Inventory-POD/pull/2 |
+| T3 PR (stacked on T2) | https://github.com/MhdYaseenSidhik/Inventory-POD/pull/3 |
+| T4 Dashboard PR (stacked on T3) | https://github.com/MhdYaseenSidhik/Inventory-POD/pull/4 (open, mergeable, no CI configured) |
+| GitHub Pages URL | **Not published** - no gh-pages branch exists; live URL not checked |
+| Dashboard plan | docs/DASHBOARD_PLAN.md (every checklist item: Met / Simulated / Not met / Outside dashboard) |
+| Operations | docs/OPERATIONS.md |
+
+## What T4 reported as done (not re-verified here)
+Static build OK; 12 unit tests pass; smoke render of all 11 screens OK (Overview, Visibility, MTD/YTD, Forecast, Insights, PR advice, Budget, KPIs, Notifications, Milestones, Reports) in jsdom. Filters (WH > category > group > material, type, criticality, class, shutdown, PR type), PR flow (Suggested > Under review > Approved/Rejected with comments and history), notifications preview and CSV/print are implemented in code.
+
+## NOT verified (open work)
+- `tsc --noEmit` type-check has not run.
+- Automated acceptance tests for the Dashboard criteria not written/run (sandbox_run_tests).
+- Browser walk-through at 1440 and 390, light and dark: not done; no screenshots; console errors unknown.
+- Clicking filters, PR flow, exports, notification preview in a browser: not done.
+- Tie-out of dashboard totals to the Data, Forecast and Insights files: not done.
+- Scan for other-plant rows and source-system names in dashboard output: not done.
+- Live Pages URL: nothing published.
+- Dev server: none running, so no port or command to report.
+
+## Known gaps in the data (from DASHBOARD_PLAN.md)
+Insights parts 1, 4, 11, 12, 15, 16 and the per-item POC list are not in public/data and are marked **Not met**; KPI 6 and 7 show "Not published". Label scoring (parts 3, 4, 10 vs test_case_labels) is not published.
+
+## Figures carried from T1-T3 (read from the sections above)
+Experiment 6b1e5c9df624f0875def48f1, WeightedEnsemble RMSE 53.48 vs SeasonalNaive 54.70, ETS 55.22, Naive 83.12. Backtest daily WAPE 9.0%, bias -4.1%. Oct-Dec 2025 WAPE 10.2/10.7/10.7% -> 7.3/7.4/6.9% after correction. Requirement gross/net INR bn: 11.61/3.61 (31 Mar), 24.14/13.32 (30 Jun), 49.90/35.71 (31 Dec 2026). Inventory value INR 17,602,718,966.29 (reconciled to Neon).
+
+## To finish (needs a restarted sandbox that keeps the workspace)
+1. `npm ci`, `npx tsc --noEmit`, `npm run build`, `sandbox_serve` the production build and read sandbox_logs.
+2. Add Playwright acceptance specs under e2e/ and run them with sandbox_run_tests.
+3. sandbox_browse every screen at 1440 and 390, light and dark; exercise filters, PR flow, exports, notification preview.
+4. Script a tie-out of tile totals to public/data; grep for other plants and source-system names.
+5. Publish gh-pages, open the live URL, confirm it loads data.
+6. Replace this section with the results and record the QA verdict.

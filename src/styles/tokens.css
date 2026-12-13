@@ -1,0 +1,61 @@
+/* Design tokens - the only place colours, sizes, spacing and motion are defined. */
+:root {
+  --font-sans: Inter, "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* type scale */
+  --text-xs: 12px; --text-sm: 14px; --text-md: 16px; --text-lg: 20px; --text-xl: 24px; --text-2xl: 32px;
+  --lh-tight: 1.25; --lh-body: 1.5;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600;
+
+  /* spacing (4px scale) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+
+  /* radii, controls, layout */
+  --radius-sm: 6px; --radius-md: 10px;
+  --control-sm: 32px; --control-md: 36px; --control-lg: 40px;
+  --content-max: 1280px; --sidebar-w: 232px; --touch-min: 40px;
+
+  /* motion */
+  --motion: 180ms; --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* light palette */
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f1f3f6; --surface-3: #e8ebf0;
+  --border: rgb(15 23 42 / 0.12); --border-strong: rgb(15 23 42 / 0.22);
+  --text: #0f172a; --text-muted: #475569; --text-faint: #64748b;
+  --accent: #2557d6; --accent-hover: #1d46b0; --accent-soft: #e6edfc; --on-accent: #ffffff;
+  --success: #15803d; --success-soft: #e3f4e9;
+  --warning: #a15c07; --warning-soft: #fcefd6;
+  --danger: #b42318; --danger-soft: #fde8e6;
+  --info: #0b6e8a; --info-soft: #dff1f6;
+  --shade: rgb(161 92 7 / 0.14);
+  --focus: var(--accent);
+
+  /* chart palette (works on both themes) */
+  --c1: #2557d6; --c2: #0e9f8e; --c3: #d98a12; --c4: #8a5cd6; --c5: #d6457a; --c6: #6b7a90;
+
+  /* elevation */
+  --elev-1: 0 1px 2px rgb(15 23 42 / 0.06);
+  --elev-2: 0 4px 12px rgb(15 23 42 / 0.10);
+  --elev-3: 0 12px 32px rgb(15 23 42 / 0.16);
+}
+
+[data-theme="dark"] {
+  --bg: #0b1020; --surface: #121a2e; --surface-2: #18223a; --surface-3: #202c48;
+  --border: rgb(226 232 240 / 0.14); --border-strong: rgb(226 232 240 / 0.28);
+  --text: #e6ebf5; --text-muted: #a9b4c8; --text-faint: #8b97ad;
+  --accent: #6b95ff; --accent-hover: #8aaeff; --accent-soft: #1b2a52; --on-accent: #0b1020;
+  --success: #4cc17c; --success-soft: #11301f;
+  --warning: #f0b04a; --warning-soft: #3a2a0c;
+  --danger: #ff7b6e; --danger-soft: #3d1613;
+  --info: #5cc3df; --info-soft: #0f2f3a;
+  --shade: rgb(240 176 74 / 0.16);
+  --c1: #6b95ff; --c2: #38c9b5; --c3: #f0b04a; --c4: #b392f0; --c5: #f07aa5; --c6: #94a3b8;
+  --elev-1: 0 0 0 1px rgb(226 232 240 / 0.06);
+  --elev-2: 0 0 0 1px rgb(226 232 240 / 0.08);
+  --elev-3: 0 0 0 1px rgb(226 232 240 / 0.12), 0 12px 32px rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0ms; }
+}
