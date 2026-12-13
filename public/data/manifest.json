@@ -1,0 +1,319 @@
+{
+ "schemaVersion": 5,
+ "generatedAt": "2026-12-13T14:15:35.570479+05:30",
+ "asOf": "2025-12-31",
+ "plant": "HZL_DEMO_01",
+ "materialTypes": [
+  "ZSPR",
+  "ZSPN"
+ ],
+ "dataLabel": "Working demo - synthetic data via Neon / Context Flow",
+ "disclaimer": "Working demo on synthetic data. Source: Neon (neondb.public) read through Context Flow. PR, mail, push and HZL environment items: Simulated - not connected. Not actual Hindustan Zinc or Vedanta performance.",
+ "lastRefresh": "2026-12-13T14:15:35.570479+05:30",
+ "nextRefresh": "2026-12-14T06:00:00+05:30",
+ "refreshSchedule": "06:00 IST daily* (assumed - HZL to confirm)",
+ "simulated": [
+  "PR workflow",
+  "mail",
+  "push",
+  "HZL environment"
+ ],
+ "simulatedLabel": "Simulated - not connected",
+ "materials": {
+  "total": 97,
+  "withStock": 92,
+  "noStockMarked": 5
+ },
+ "checks": [
+  {
+   "check": "materials_rows",
+   "published": 97,
+   "neon": 97,
+   "passed": true
+  },
+  {
+   "check": "stock_rows",
+   "published": 92,
+   "neon": 92,
+   "passed": true
+  },
+  {
+   "check": "inventory_value_inr",
+   "published": 17602718966.29,
+   "neon": 17602718966.29,
+   "passed": true
+  },
+  {
+   "check": "prs",
+   "published": 1978,
+   "neon": 1978,
+   "passed": true
+  },
+  {
+   "check": "pos",
+   "published": 1938,
+   "neon": 1938,
+   "passed": true
+  },
+  {
+   "check": "grs",
+   "published": 1986,
+   "neon": 1986,
+   "passed": true
+  },
+  {
+   "check": "consumption_net_qty",
+   "published": 38138553.0,
+   "neon": 38138553.0,
+   "passed": true
+  },
+  {
+   "check": "pva_plan_value_inr",
+   "published": 148455383691.9,
+   "neon": 148455383691.9,
+   "passed": true
+  },
+  {
+   "check": "budget_rows",
+   "published": 572,
+   "neon": 572,
+   "passed": true
+  },
+  {
+   "check": "rop_rows",
+   "published": 151,
+   "neon": 151,
+   "passed": true
+  },
+  {
+   "check": "project_rows",
+   "published": 12,
+   "neon": 12,
+   "passed": true
+  },
+  {
+   "check": "initiative_rows",
+   "published": 9,
+   "neon": 9,
+   "passed": true
+  },
+  {
+   "check": "kpi_rows",
+   "published": 1046,
+   "neon": 1046,
+   "passed": true
+  }
+ ],
+ "files": [
+  {
+   "file": "materials.json",
+   "rows": 97,
+   "bytes": 111629,
+   "sources": "Neon neondb.public: dim_material, inventory_classification, material_plant_classification, ref_material_group",
+   "label": null
+  },
+  {
+   "file": "inventory_summary.json",
+   "rows": 62,
+   "bytes": 17599,
+   "sources": "Neon neondb.public: inventory_classification, dim_material, ref_material_group",
+   "label": null
+  },
+  {
+   "file": "stock_wh.json",
+   "rows": 45,
+   "bytes": 9976,
+   "sources": "Neon neondb.public: inventory_classification, dim_storage_location",
+   "label": null
+  },
+  {
+   "file": "obsolete_since.json",
+   "rows": 12,
+   "bytes": 4828,
+   "sources": "Neon neondb.public: dim_material (obsolete_since_date), inventory_classification",
+   "label": null
+  },
+  {
+   "file": "insurance.json",
+   "rows": 3,
+   "bytes": 1152,
+   "sources": "Neon neondb.public: dim_material (insurance_spare_flag), inventory_classification",
+   "label": null
+  },
+  {
+   "file": "dims.json",
+   "rows": 116,
+   "bytes": 13532,
+   "sources": "Neon neondb.public: dim_plant, ref_material_group, category_map, ref_criticality, ref_movement_class, dim_pr_type, dim_storage_location, ref_storage_location_type, dim_supplier, ref_supplier_category, ref_movement_type, ref_fiscal_month",
+   "label": null
+  },
+  {
+   "file": "categories.json",
+   "rows": 12,
+   "bytes": 3189,
+   "sources": "Neon neondb.public: category_map, ref_material_group, dim_material",
+   "label": null
+  },
+  {
+   "file": "kpis.json",
+   "rows": 1046,
+   "bytes": 396689,
+   "sources": "Neon neondb.public: inventory_kpi_monthly",
+   "label": "Simulated baseline - see disclaimer column"
+  },
+  {
+   "file": "reorder.json",
+   "rows": 63,
+   "bytes": 41804,
+   "sources": "Neon neondb.public: reorder_recommendation",
+   "label": null
+  },
+  {
+   "file": "plan_vs_actual.json",
+   "rows": 687,
+   "bytes": 250777,
+   "sources": "Neon neondb.public: business_plan_vs_actual",
+   "label": null
+  },
+  {
+   "file": "consumption_daily.json",
+   "rows": 134412,
+   "bytes": 5678310,
+   "sources": "Neon neondb.public: fact_material_movement_part_001..003 (all parts), dim_material",
+   "label": null
+  },
+  {
+   "file": "prs.json",
+   "rows": 1978,
+   "bytes": 1064184,
+   "sources": "Neon neondb.public: fact_purchase_requisition, fact_purchase_requisition_v2, dim_pr_type, dim_material",
+   "label": "Simulated - not connected"
+  },
+  {
+   "file": "pos.json",
+   "rows": 1938,
+   "bytes": 994522,
+   "sources": "Neon neondb.public: fact_purchase_order, fact_purchase_requisition, fact_goods_receipt, dim_supplier",
+   "label": null
+  },
+  {
+   "file": "grs.json",
+   "rows": 1986,
+   "bytes": 470278,
+   "sources": "Neon neondb.public: fact_goods_receipt, fact_purchase_order, fact_purchase_requisition",
+   "label": null
+  },
+  {
+   "file": "lead_times.json",
+   "rows": 862,
+   "bytes": 246295,
+   "sources": "Neon neondb.public: fact_purchase_order, fact_goods_receipt, fact_purchase_requisition",
+   "label": null
+  },
+  {
+   "file": "open_pos.json",
+   "rows": 52,
+   "bytes": 15450,
+   "sources": "Neon neondb.public: fact_purchase_order, fact_goods_receipt",
+   "label": null
+  },
+  {
+   "file": "pipeline.json",
+   "rows": 97,
+   "bytes": 29282,
+   "sources": "Neon neondb.public: fact_purchase_order, fact_purchase_requisition, fact_goods_receipt, inventory_classification",
+   "label": null
+  },
+  {
+   "file": "shutdowns.json",
+   "rows": 10,
+   "bytes": 2465,
+   "sources": "Neon neondb.public: dim_shutdown_event, fact_shutdown_schedule",
+   "label": null
+  },
+  {
+   "file": "shutdown_items.json",
+   "rows": 172,
+   "bytes": 18680,
+   "sources": "Neon neondb.public: fact_shutdown_schedule, dim_shutdown_event",
+   "label": null
+  },
+  {
+   "file": "shutdown_pr_type.json",
+   "rows": 38,
+   "bytes": 4918,
+   "sources": "Neon neondb.public: fact_purchase_requisition, fact_purchase_requisition_v2, dim_pr_type",
+   "label": "Simulated - not connected"
+  },
+  {
+   "file": "seasonality.json",
+   "rows": 144,
+   "bytes": 50227,
+   "sources": "Neon neondb.public: seasonality_input",
+   "label": null
+  },
+  {
+   "file": "seasonality_monthly.json",
+   "rows": 720,
+   "bytes": 150769,
+   "sources": "Neon neondb.public: seasonality_monthly",
+   "label": null
+  },
+  {
+   "file": "maintenance.json",
+   "rows": 1498,
+   "bytes": 631706,
+   "sources": "Neon neondb.public: fact_maintenance_requirement, dim_maintenance_order, dim_equipment",
+   "label": null
+  },
+  {
+   "file": "equipment.json",
+   "rows": 24,
+   "bytes": 3848,
+   "sources": "Neon neondb.public: dim_equipment",
+   "label": null
+  },
+  {
+   "file": "projects.json",
+   "rows": 12,
+   "bytes": 2478,
+   "sources": "Neon neondb.public: fact_project_requirement",
+   "label": "Synthetic demo data"
+  },
+  {
+   "file": "rop_history.json",
+   "rows": 151,
+   "bytes": 49372,
+   "sources": "Neon neondb.public: fact_rop_change_history",
+   "label": "Synthetic demo data"
+  },
+  {
+   "file": "budgets.json",
+   "rows": 572,
+   "bytes": 169416,
+   "sources": "Neon neondb.public: budget_consumption_pr",
+   "label": "Synthetic demo data"
+  },
+  {
+   "file": "initiatives.json",
+   "rows": 9,
+   "bytes": 2116,
+   "sources": "Neon neondb.public: fact_hzl_initiative",
+   "label": "Synthetic demo data"
+  },
+  {
+   "file": "stock_history.json",
+   "rows": 4416,
+   "bytes": 642812,
+   "sources": "Neon neondb.public: fact_inventory_snapshot_part_001..004 (all parts), dim_material",
+   "label": null
+  },
+  {
+   "file": "quality.json",
+   "rows": 3,
+   "bytes": 525,
+   "sources": "Neon neondb.public: inventory_classification, dim_material",
+   "label": null
+  }
+ ]
+}

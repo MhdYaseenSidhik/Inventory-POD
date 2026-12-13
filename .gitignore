@@ -1,0 +1,9 @@
+*.pyc
+.cache/
+.env
+.last-good/
+__pycache__/
+node_modules/
+raw/
+scoring/
+.venv-test/
