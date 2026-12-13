@@ -3,7 +3,8 @@ import { useApp } from '../data/context';
 import { Load } from '../components/Load';
 import { DataTable } from '../components/DataTable';
 import { Badge, Grid, Note, Panel, Screen, Sim, Tile } from '../components/ui';
-import { STAGES, stageOf, usePrWorkflow, type Stage } from '../lib/workflow';
+import { STAGES, stageOf, type Stage } from '../lib/workflow';
+import { usePrWorkflow } from '../lib/useWorkflow';
 import { downloadCsv } from '../lib/csv';
 import { dateLabel, inr, inrFull, qty } from '../data/format';
 import { pipelineCovered, sum } from '../data/selectors';
@@ -14,7 +15,7 @@ function Body({ reorder, timing, openPos, prs }: { reorder: Row[]; timing: Row[]
   const wf = usePrWorkflow();
   const [sel, setSel] = useState<string | null>(null);
   const [comment, setComment] = useState('');
-  const advice = useMemo(() => reorder.filter((r) => ids.has(r.material_id)).map((r) => {
+  const advice = useMemo<Row[]>(() => reorder.filter((r) => ids.has(r.material_id)).map((r) => {
     const overdue = r.recommended_pr_date && r.recommended_pr_date <= manifest.asOf ? Math.max(0, Math.round((Date.parse(manifest.asOf) - Date.parse(r.recommended_pr_date)) / 864e5)) : null;
     return { ...r, when: r.available_qty <= r.reorder_point_qty ? 'Raise now' : 'Planned', days_overdue: overdue, covered: pipelineCovered(r) ? 'Pipeline covered' : '', stage: stageOf(wf.map, r.recommendation_id) };
   }), [reorder, ids, wf.map, manifest.asOf]);

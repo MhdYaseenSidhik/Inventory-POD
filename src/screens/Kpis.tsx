@@ -44,7 +44,7 @@ function Body({ d }: { d: Record<string, Row[]> }) {
     const cov = d.reorder.length ? (d.reorder.filter((r) => r.recommended_pr_date).length / d.reorder.length) * 100 : null;
     out.push({ no: 11, name: 'PR date coverage*', baseline: 'N/A', target: '100%*', actual: cov == null ? 'n/a' : `${cov.toFixed(1)}% of ${d.reorder.length} advice lines`, status: cov === 100 ? 'On target' : 'Off target', period: `As of ${manifest.asOf}`, filters: 'Advice lines', assumed: true });
     const hc = prCountByHalf(d.prs, fiscalHalf); const hk = [...hc.keys()].sort(); const lastComplete = hk.filter((k) => k < fiscalHalf(`${manifest.asOf}`)).at(-1) ?? '';
-    const same = lastComplete ? lastComplete.replace(/FY(\d{4})-\d{2}/, (_m, y) => `FY${Number(y) - 1}-${String(Number(y)).slice(2)}`) : '';
+    const same = lastComplete ? lastComplete.replace(/FY(\d{4})-\d{2}/, (_m: string, y: string) => `FY${Number(y) - 1}-${String(Number(y)).slice(2)}`) : '';
     const a = hc.get(lastComplete) ?? 0; const b = hc.get(same) ?? 0;
     out.push({ no: 12, name: 'PR count vs same fiscal half', baseline: `${b} PRs (${same})`, target: `${Math.floor(b * 0.9)} (-10%)`, actual: `${a} PRs (${lastComplete})`, status: b && a <= b * 0.9 ? 'On target' : 'Off target', period: lastComplete, filters: 'Plant; all PR types' });
     const doh = kpiSeries(d.kpis, 'DAYS_ON_HAND'); const avg = priorFyAverage(doh, anchor); const q = doh.at(-1)?.value ?? null;
