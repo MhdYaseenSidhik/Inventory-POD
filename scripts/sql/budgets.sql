@@ -1,0 +1,1 @@
+SELECT calendar_month, plant_id, material_group, material_type, consumption_budget_inr, actual_consumption_inr, pr_budget_inr, actual_pr_inr, data_origin FROM public.budget_consumption_pr WHERE plant_id = 'HZL_DEMO_01' AND material_type IN ('ZSPR','ZSPN') ORDER BY calendar_month, material_group, material_type

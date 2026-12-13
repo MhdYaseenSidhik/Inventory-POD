@@ -1,0 +1,1 @@
+SELECT initiative_id, initiative_name, plant_id, material_id, effective_date, effect, inventory_value_impact_inr, data_origin FROM public.fact_hzl_initiative WHERE plant_id = 'HZL_DEMO_01' ORDER BY effective_date, initiative_id

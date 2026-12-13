@@ -1,0 +1,1 @@
+SELECT snapshot_date, posting_month, fiscal_year, fiscal_month, plant_id, kpi_code, kpi_value, kpi_uom, scenario_label, disclaimer FROM public.inventory_kpi_monthly WHERE plant_id = 'HZL_DEMO_01' ORDER BY posting_month, kpi_code
