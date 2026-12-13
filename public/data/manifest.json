@@ -216,6 +216,133 @@
    "published": 20751.0,
    "neon": null,
    "passed": true
+  },
+  {
+   "check": "t3_criticality_all_materials_once",
+   "published": 97,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_mrp_eligibility_all_materials_once",
+   "published": 97,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_rop_review_all_materials_once",
+   "published": 97,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_no_stock_not_in_totals",
+   "published": "5 marked",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_criticality_levels",
+   "published": {
+    "L": 45,
+    "M": 29,
+    "H": 23
+   },
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_criticality_score_parts_sum",
+   "published": "components sum to score (rounding 0.3)",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_vital_ins_never_low",
+   "published": "insurance spares not L",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_mrp_rule_recomputed",
+   "published": {
+    "Eligible": 70,
+    "Manual": 27
+   },
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_mrp_monthly_sums_to_h1h2",
+   "published": "monthly = H1+H2",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_mrp_qty_matches_consumption",
+   "published": 9020390,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_rop_current_matches_materials_flag_matches_threshold",
+   "published": "92 stock rows",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_rop_history_count",
+   "published": 151,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_dupes_same_group_needs_review",
+   "published": 20,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_alert_fields",
+   "published": 170,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_alert_only_stock_materials_or_open_po",
+   "published": 92,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_alert_overstock_matches_rule",
+   "published": 6,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_alert_overstock_excess_total",
+   "published": 2687399131,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_alert_overdue_po_matches_source",
+   "published": 4,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_alert_understock_matches_rule",
+   "published": 11,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t3_alert_sm_nm_matches_rule",
+   "published": 21,
+   "neon": null,
+   "passed": true
   }
  ],
  "files": [
@@ -477,6 +604,41 @@
    "bytes": 43795,
    "sources": "Context Flow experiment and forecast-evaluation; Neon daily net consumption; baselines computed by script",
    "label": "backtest"
+  },
+  {
+   "file": "criticality.json",
+   "rows": 97,
+   "bytes": 89080,
+   "sources": "Published: materials, requirement_timing, pipeline, maintenance, shutdown_items, shutdowns, equipment (Neon via Context Flow)",
+   "label": "rule/prediction (see SCHEMA)"
+  },
+  {
+   "file": "mrp_eligibility.json",
+   "rows": 97,
+   "bytes": 51083,
+   "sources": "Published: materials, consumption_daily (Neon via Context Flow)",
+   "label": "rule/prediction (see SCHEMA)"
+  },
+  {
+   "file": "rop_review.json",
+   "rows": 97,
+   "bytes": 93780,
+   "sources": "Published: materials, requirement_timing, rop_history (Neon via Context Flow)",
+   "label": "rule/prediction (see SCHEMA)"
+  },
+  {
+   "file": "duplicates.json",
+   "rows": 20,
+   "bytes": 15003,
+   "sources": "Published: materials (Neon via Context Flow)",
+   "label": "rule/prediction (see SCHEMA)"
+  },
+  {
+   "file": "alerts.json",
+   "rows": 170,
+   "bytes": 103466,
+   "sources": "Published: materials, criticality, requirement_timing, requirement_forecast, forecast, forecast_series, pipeline, reorder, open_pos, prs (Neon via Context Flow)",
+   "label": "prediction+rule"
   }
  ],
  "forecast": {
@@ -492,5 +654,6 @@
   "forecastPeriod": "2026-01-01..2026-12-31",
   "trainedThrough": "2025-12-31",
   "label": "prediction (not actuals)"
- }
+ },
+ "simulatedNotes": "Alert owners, notification channels and recipients: Simulated - not connected"
 }

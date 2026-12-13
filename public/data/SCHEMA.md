@@ -909,6 +909,101 @@ Source: **Neon (neondb.public)** via **Context Flow** (experiment 6b1e5c9df624f0
 | bias | number | fraction, + = over-forecast |
 | n | integer | series-days or months |
 
+## T3 insights files (parts 6-10)
+
+Source: **Neon (neondb.public)** via **Context Flow**, derived from the published files. Rule results come from current stock and thresholds; predictions come from the 2026 forecast (experiment 6b1e5c9df624f0875def48f1). Owners, notification channels and recipients are **Simulated - not connected**.
+
+### criticality.json
+
+- **Purpose:** Material criticality H/M/L with score from material criticality, equipment criticality, stock-out risk, cover versus lead time and shutdown link.
+- **Grain:** one row per material (HZL_DEMO_01, ZSPR/ZSPN), 97 incl. 5 no-stock codes (marked, not in totals)
+- **Rows:** 97 (89080 bytes)
+- **Source tables:** Published: materials, requirement_timing, pipeline, maintenance, shutdown_items, shutdowns, equipment (Neon via Context Flow)
+- **Layout:** records in `rows`
+- **Caveats:** Weights and H/M/L cut-offs are assumed* - HZL to confirm. No-stock codes have no cover or stock-out risk. Equipment link missing = equipment component 0 and shown as null.
+
+| field | type | unit / meaning |
+|---|---|---|
+| criticality_score | number | 0-100 weighted: material 30 + equipment 20 + stock-out risk 25 + cover vs lead time 15 + shutdown 10 |
+| criticality_level | string | H >=55, M 35-<55, L <35 (thresholds assumed*, HZL to confirm) |
+| material_criticality / equipment_criticality | string | VITAL/ESSENTIAL/DESIRABLE; equipment = highest of equipment the material is used on (maintenance + shutdown schedule) |
+| cover_days / cover_vs_lead_time | number | stock / 2026 average daily forecast; ratio to mean PO-to-GR lead time |
+| days_to_stockout | integer | days from 2025-12-31 to projected stock-out (prediction); null = none in 2026 |
+| score_* columns | number | points contributed by each component |
+| available_qty, safety_stock_qty, avg_daily_forecast_qty | number | uom of the row |
+
+### mrp_eligibility.json
+
+- **Purpose:** MRP eligibility: Eligible if the material was consumed in at least 9 of the last 12 months and is active, else Manual; months used and trend.
+- **Grain:** one row per material (97 incl. 5 no-stock codes, marked, not in totals)
+- **Rows:** 97 (51083 bytes)
+- **Source tables:** Published: materials, consumption_daily (Neon via Context Flow)
+- **Layout:** records in `rows`
+- **Caveats:** 'Last 12 months' = calendar 2025 (data as of 2025-12-31). Active = active_flag Y and movement class ACTIVE. The +/-10% trend band is assumed*, HZL to confirm.
+
+| field | type | unit / meaning |
+|---|---|---|
+| mrp_recommendation | string | Eligible | Manual (rule) |
+| months_used_12m | integer | months of Jan-Dec 2025 with net 261-262 consumption > 0 |
+| trend | string | H2 vs H1 2025 net quantity: Rising >+10%, Falling <-10%, else Stable; New demand / No movement |
+| h2_vs_h1_pct | number | % |
+| monthly_qty | array(12) | net consumption per month Jan..Dec 2025, in the row's uom |
+| qty_h1_2025, qty_h2_2025 | number | uom of the row |
+
+### rop_review.json
+
+- **Purpose:** ROP and safety stock review: current versus suggested (2026 forecast and observed lead time), differences above 10% flagged, with ROP change history summary.
+- **Grain:** one row per material (97 incl. 5 no-stock codes, marked, not in totals)
+- **Rows:** 97 (93780 bytes)
+- **Source tables:** Published: materials, requirement_timing, rop_history (Neon via Context Flow)
+- **Layout:** records in `rows`
+- **Caveats:** Suggestions are predictions (2026 forecast, observed PO-to-GR lead-time mean/spread, service level by criticality). Obsolete, non-moving and no-movement items have zero forecast demand, so the suggestion is 0 and is listed for review, not auto-applied.
+
+| field | type | unit / meaning |
+|---|---|---|
+| current_rop_qty / current_ss_qty | number | uom; as held in Neon inventory classification |
+| suggested_rop_qty / suggested_ss_qty | number | uom; from requirement_timing (prediction) |
+| rop_diff_pct / ss_diff_pct | number | % suggested vs current; null where current is 0 and suggestion 0, or no current |
+| rop_flag_gt10pct / ss_flag_gt10pct | integer | 1 when |diff| > 10% |
+| review_status | string | Needs review | Within 10% | Not available |
+| rop_changes_count, last_change_* | mixed | from rop_history.json |
+
+### duplicates.json
+
+- **Purpose:** Duplicate candidates inside a material group, by description text (case, word order and typos ignored). All are Needs review.
+- **Grain:** one row per candidate pair (score >= 80) within a material group
+- **Rows:** 20 (15003 bytes)
+- **Source tables:** Published: materials (Neon via Context Flow)
+- **Layout:** records in `rows`
+- **Caveats:** Threshold 80 and the 70/30 weights are assumed*, HZL to confirm. Text only: no technical specification, supplier part number or drawing was compared, so every pair needs a person. Scoring against labels is done in part 17, outside public/.
+
+| field | type | unit / meaning |
+|---|---|---|
+| duplicate_score | number | 0-100 = 70% item-name similarity + 30% size/grade similarity; token fuzzy match, order- and case-free |
+| match_type | string | Identical text | Same item name, different size or grade | Near match |
+| status | string | always 'Needs review' (no automatic merge) |
+| combined_value_inr | number | INR, stock value of both codes |
+
+### alerts.json
+
+- **Purpose:** Alerts for HZL_DEMO_01: over/understock, SM/NM, predicted SM/NM, forecast shortage/excess, PR timing, overdue PO, excess on order. Each carries severity, owner role, action and Rule or Prediction.
+- **Grain:** one row per alert (material x alert type; overdue PO per PO line)
+- **Rows:** 170 (103466 bytes)
+- **Source tables:** Published: materials, criticality, requirement_timing, requirement_forecast, forecast, forecast_series, pipeline, reorder, open_pos, prs (Neon via Context Flow)
+- **Layout:** records in `rows`
+- **Caveats:** Owners and notification channels are simulated roles, not real people or systems. Overdue PR: the source has no open PRs (all approved PRs are on a PO, the rest cancelled), so none is raised. Mixed uoms are never added; value_inr is the comparable measure.
+
+| field | type | unit / meaning |
+|---|---|---|
+| alert_type | string | Overstock | Understock | Critical shortage | SM/NM/Obsolete stock | Predicted SM/NM | Forecast shortage | Forecast excess | PR timing | Overdue PO | Excess on order |
+| basis | string | Rule = from current stock and thresholds; Prediction = from the 2026 forecast |
+| severity | string | Critical | High | Medium | Low (assumed* escalation, HZL to confirm) |
+| owner_role | string | Role proposed for the alert. Simulated - not connected |
+| owner_status | string | 'Simulated - not connected' (no directory or notification channel is connected) |
+| qty / value_inr | number | alert quantity in the row's uom; INR |
+| days_overdue / idle_days | integer | where relevant |
+
+
 ## manifest.json
 
 Written last: generatedAt, asOf, dataLabel, disclaimer, lastRefresh, nextRefresh (06:00 IST daily*), checks and the file list with row counts and sources.
