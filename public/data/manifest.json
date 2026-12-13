@@ -102,6 +102,120 @@
    "published": 1046,
    "neon": 1046,
    "passed": true
+  },
+  {
+   "check": "t2_forecast_rows",
+   "published": 35405,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_forecast_non_negative",
+   "published": "min 0.000",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_p10_le_mean_le_p90",
+   "published": "all rows",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_forecast_dates",
+   "published": "2026-01-01..2026-12-31",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_only_plant_materials",
+   "published": "97 materials, plant HZL_DEMO_01",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_listed_items_zero_plus_planned",
+   "published": "21 listed materials",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_req_forecast_equals_adjusted_2026-03-31",
+   "published": 1889008.5,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_req_project_2026-03-31",
+   "published": 0.0,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_req_forecast_equals_adjusted_2026-06-30",
+   "published": 3934111.4,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_req_project_2026-06-30",
+   "published": 14101.0,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_req_forecast_equals_adjusted_2026-12-31",
+   "published": 8063134.8,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_req_project_2026-12-31",
+   "published": 51739.0,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_gross_eq_forecast_plus_project",
+   "published": "all 291 rows",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_net_formula_min0",
+   "published": "all 291 rows",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_net_inr",
+   "published": "net_qty x unit_cost",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_horizons_monotonic",
+   "published": "gross grows with horizon",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_no_stock_not_in_totals",
+   "published": "15 rows",
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_project_total_matches_source",
+   "published": 51739.0,
+   "neon": null,
+   "passed": true
+  },
+  {
+   "check": "t2_planned_maintenance_matches_source",
+   "published": 20751.0,
+   "neon": null,
+   "passed": true
   }
  ],
  "files": [
@@ -314,6 +428,69 @@
    "bytes": 525,
    "sources": "Neon neondb.public: inventory_classification, dim_material",
    "label": null
+  },
+  {
+   "file": "forecast.json",
+   "rows": 35405,
+   "bytes": 3612334,
+   "sources": "Neon (neondb.public) via Context Flow: fact_material_movement parts, fact_maintenance_requirement, dim_shutdown_event, seasonality_input, fact_project_requirement, inventory_classification, dim_material, open POs",
+   "label": "prediction"
+  },
+  {
+   "file": "forecast_holdout.json",
+   "rows": 27740,
+   "bytes": 3720372,
+   "sources": "Context Flow forecast-evaluation (held-out predictions) joined to Neon daily net consumption; baselines computed by script",
+   "label": "backtest"
+  },
+  {
+   "file": "forecast_adjustment.json",
+   "rows": 304,
+   "bytes": 41131,
+   "sources": "Computed by scripts/t2/adjust.py from the selected backtest forecast and Neon actuals",
+   "label": "prediction"
+  },
+  {
+   "file": "requirement_forecast.json",
+   "rows": 291,
+   "bytes": 51879,
+   "sources": "Neon (neondb.public) via Context Flow: forecast, fact_project_requirement, inventory_classification, open POs, lead times",
+   "label": "prediction"
+  },
+  {
+   "file": "requirement_timing.json",
+   "rows": 97,
+   "bytes": 16540,
+   "sources": "Neon via Context Flow: PO and GR lead times, open POs, inventory_classification; forecast 2026 (adjusted)",
+   "label": "prediction"
+  },
+  {
+   "file": "forecast_series.json",
+   "rows": 97,
+   "bytes": 17202,
+   "sources": "Neon (neondb.public) via Context Flow: fact_material_movement parts, fact_maintenance_requirement, dim_shutdown_event, seasonality_input, fact_project_requirement, inventory_classification, dim_material, open POs",
+   "label": "prediction"
+  },
+  {
+   "file": "model_comparison.json",
+   "rows": 231,
+   "bytes": 43795,
+   "sources": "Context Flow experiment and forecast-evaluation; Neon daily net consumption; baselines computed by script",
+   "label": "backtest"
   }
- ]
+ ],
+ "forecast": {
+  "experimentId": "6b1e5c9df624f0875def48f1",
+  "forecastAssetId": "6b1e5d89f624f0875def4903",
+  "trainAssetId": "6b1e5c8418d083fc09824bf5",
+  "futureAssetId": "6b1e5cb518d083fc09824bf6",
+  "preset": "fast",
+  "engine": "onprem",
+  "primaryMetric": "RMSE",
+  "predictionLength": 365,
+  "bestModel": "WeightedEnsemble",
+  "forecastPeriod": "2026-01-01..2026-12-31",
+  "trainedThrough": "2025-12-31",
+  "label": "prediction (not actuals)"
+ }
 }

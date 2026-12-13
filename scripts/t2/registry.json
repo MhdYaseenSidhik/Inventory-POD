@@ -1,0 +1,636 @@
+{
+ "forecast": {
+  "file": "forecast.json",
+  "rows": 35405,
+  "bytes": 3612334,
+  "purpose": "Daily 2026 net-consumption forecast per material|plant: original, adjusted (adjusted feeds requirements, inventory forecast and PRs), P10-P90, planned maintenance, project requirements. Listed items (obsolete, non-moving, no-movement) carry 0 plus planned requirements.",
+  "grain": "one row per series_id per day, 2026-01-01..2026-12-31 (97 series x 365 days)",
+  "sources": "Neon (neondb.public) via Context Flow: fact_material_movement parts, fact_maintenance_requirement, dim_shutdown_event, seasonality_input, fact_project_requirement, inventory_classification, dim_material, open POs",
+  "fields": [
+   [
+    "series_id",
+    "string",
+    "material|plant"
+   ],
+   [
+    "material_id",
+    "string",
+    ""
+   ],
+   [
+    "uom",
+    "string",
+    ""
+   ],
+   [
+    "ds",
+    "string",
+    "YYYY-MM-DD"
+   ],
+   [
+    "forecast_original",
+    "number",
+    "uom"
+   ],
+   [
+    "forecast_adjusted",
+    "number",
+    "uom"
+   ],
+   [
+    "p10",
+    "number",
+    "uom, recalibrated"
+   ],
+   [
+    "p90",
+    "number",
+    "uom, recalibrated"
+   ],
+   [
+    "model_mean",
+    "number",
+    "uom, Context Flow model mean"
+   ],
+   [
+    "planned_maintenance_qty",
+    "number",
+    "uom, known covariate"
+   ],
+   [
+    "project_qty",
+    "number",
+    "uom, project requirement on its due date, separate"
+   ],
+   [
+    "shutdown_day",
+    "integer",
+    "0/1 known covariate"
+   ],
+   [
+    "season_index",
+    "number",
+    "known covariate"
+   ],
+   [
+    "in_model",
+    "integer",
+    "1 = modelled series, 0 = listed with 0 + planned"
+   ]
+  ],
+  "caveats": "Forecast is a prediction for 2026, not actuals. forecast_original is the selected method per demand type (model or best baseline); forecast_adjusted applies the 20% next-month correction (January 2026 only, from the December 2025 deviation). P10/P90 rebuilt from 2025 backtest errors per demand type (see model_comparison). project_qty is shown beside the forecast and is not included in it.",
+  "columnar": true
+ },
+ "forecast_holdout": {
+  "file": "forecast_holdout.json",
+  "rows": 27740,
+  "bytes": 3720372,
+  "purpose": "BACKTEST on held-out 2025 history (train 2022-2024): actual vs model vs selected method vs baselines, with recalibrated P10-P90. This is a backtest, not a forecast of the future.",
+  "grain": "one row per series_id per day, 2025-01-01..2025-12-31 (76 series x 365 days)",
+  "sources": "Context Flow forecast-evaluation (held-out predictions) joined to Neon daily net consumption; baselines computed by script",
+  "fields": [
+   [
+    "series_id",
+    "string",
+    ""
+   ],
+   [
+    "material_id",
+    "string",
+    ""
+   ],
+   [
+    "uom",
+    "string",
+    ""
+   ],
+   [
+    "ds",
+    "string",
+    ""
+   ],
+   [
+    "demand_type",
+    "string",
+    "classified on 2022-2024 only"
+   ],
+   [
+    "selected_method",
+    "string",
+    "method kept for the demand type"
+   ],
+   [
+    "actual",
+    "number",
+    "uom"
+   ],
+   [
+    "model",
+    "number",
+    "uom"
+   ],
+   [
+    "selected",
+    "number",
+    "uom"
+   ],
+   [
+    "p10",
+    "number",
+    "uom, recalibrated"
+   ],
+   [
+    "p90",
+    "number",
+    "uom, recalibrated"
+   ],
+   [
+    "naive",
+    "number",
+    "uom, script baseline"
+   ],
+   [
+    "seasonal_naive",
+    "number",
+    "uom, 7-day, script baseline"
+   ],
+   [
+    "base_plus_planned",
+    "number",
+    "uom, script baseline"
+   ],
+   [
+    "croston",
+    "number",
+    "uom, script baseline"
+   ],
+   [
+    "shutdown_day",
+    "integer",
+    "0/1"
+   ]
+  ],
+  "caveats": "Backtest. Actuals here are plain 2025 net consumption history (261 minus 262), not test labels. Model output floored at 0.",
+  "columnar": true
+ },
+ "forecast_adjustment": {
+  "file": "forecast_adjustment.json",
+  "rows": 304,
+  "bytes": 41131,
+  "purpose": "Next-month correction log. Rule: a month whose total deviates more than 20% from actual corrects the NEXT month (non-planned part rescaled by actual/forecast of the prior month; planned maintenance kept). scope backtest-2025-10-12 = Oct, Nov, Dec 2025 using prior data only, with actual and gain; scope 2026-forecast = the January 2026 correction applied in forecast_adjusted.",
+  "grain": "one row per series_id per corrected month and scope",
+  "sources": "Computed by scripts/t2/adjust.py from the selected backtest forecast and Neon actuals",
+  "fields": [
+   [
+    "series_id",
+    "string",
+    ""
+   ],
+   [
+    "material_id",
+    "string",
+    ""
+   ],
+   [
+    "uom",
+    "string",
+    ""
+   ],
+   [
+    "demand_type",
+    "string",
+    ""
+   ],
+   [
+    "scope",
+    "string",
+    ""
+   ],
+   [
+    "month",
+    "string",
+    "YYYY-MM"
+   ],
+   [
+    "prior_month",
+    "string",
+    ""
+   ],
+   [
+    "prior_deviation_pct",
+    "number",
+    "% (original - actual) / actual of prior month"
+   ],
+   [
+    "corrected",
+    "integer",
+    "1 = deviation above 20%"
+   ],
+   [
+    "factor",
+    "number",
+    "scaling of the non-planned part"
+   ],
+   [
+    "original_qty",
+    "number",
+    "uom, month total"
+   ],
+   [
+    "adjusted_qty",
+    "number",
+    "uom, month total"
+   ],
+   [
+    "actual_qty",
+    "number",
+    "uom, null for 2026"
+   ],
+   [
+    "gain_qty",
+    "number",
+    "uom: |orig-actual| - |adj-actual|, + = better"
+   ]
+  ],
+  "caveats": "Repeatable: python scripts/t2/adjust.py logic; run for each new month once its actuals arrive. 2026 months after January stay uncorrected until actuals exist.",
+  "columnar": true
+ },
+ "requirement_forecast": {
+  "file": "requirement_forecast.json",
+  "rows": 291,
+  "bytes": 51879,
+  "purpose": "Requirement per material and plant to 31 Mar, 30 Jun and 31 Dec 2026 from the ADJUSTED forecast. gross = forecast + project requirements (planned maintenance is already inside the forecast, not added again); net = max(0, gross + safety stock - stock - open PO due by horizon end). INR at unit cost.",
+  "grain": "one row per material per horizon (97 x 3); no-stock codes marked in_totals=0",
+  "sources": "Neon (neondb.public) via Context Flow: forecast, fact_project_requirement, inventory_classification, open POs, lead times",
+  "fields": [
+   [
+    "material_id",
+    "string",
+    ""
+   ],
+   [
+    "plant_id",
+    "string",
+    ""
+   ],
+   [
+    "uom",
+    "string",
+    ""
+   ],
+   [
+    "horizon_end",
+    "string",
+    "YYYY-MM-DD"
+   ],
+   [
+    "horizon",
+    "string",
+    ""
+   ],
+   [
+    "forecast_qty",
+    "number",
+    "uom"
+   ],
+   [
+    "project_qty",
+    "number",
+    "uom"
+   ],
+   [
+    "gross_qty",
+    "number",
+    "uom"
+   ],
+   [
+    "safety_stock_qty",
+    "number",
+    "uom, lead-time mean and spread, criticality service level"
+   ],
+   [
+    "stock_qty",
+    "number",
+    "uom, as of 2025-12-31"
+   ],
+   [
+    "open_po_due_qty",
+    "number",
+    "uom, promised by horizon end"
+   ],
+   [
+    "net_qty",
+    "number",
+    "uom, min 0"
+   ],
+   [
+    "unit_cost_inr",
+    "number",
+    "INR"
+   ],
+   [
+    "gross_inr",
+    "number",
+    "INR"
+   ],
+   [
+    "net_inr",
+    "number",
+    "INR"
+   ],
+   [
+    "planned_maintenance_in_forecast_qty",
+    "number",
+    "uom, memo only"
+   ],
+   [
+    "forecast_method",
+    "string",
+    ""
+   ],
+   [
+    "movement_class",
+    "string",
+    ""
+   ],
+   [
+    "in_totals",
+    "integer",
+    "0 = no-stock code, excluded from totals"
+   ],
+   [
+    "reason",
+    "string",
+    "why the item has no model forecast"
+   ]
+  ],
+  "caveats": "Never add quantities across uom (EA, L, SET); INR totals may be added. Safety stock here is the lead-time based figure (z x sqrt(LT x sd^2 + d^2 x sdLT^2)); the source safety stock is in requirement_timing. Stock is as of 2025-12-31 and open POs as of that date.",
+  "columnar": true
+ },
+ "requirement_timing": {
+  "file": "requirement_timing.json",
+  "rows": 97,
+  "bytes": 16540,
+  "purpose": "Lead-time mean and spread per material, the safety stock they imply, projected reorder/stock-out dates and the PR dates (by mean lead time and conservative by one spread).",
+  "grain": "one row per material",
+  "sources": "Neon via Context Flow: PO and GR lead times, open POs, inventory_classification; forecast 2026 (adjusted)",
+  "fields": [
+   [
+    "material_id",
+    "string",
+    ""
+   ],
+   [
+    "plant_id",
+    "string",
+    ""
+   ],
+   [
+    "uom",
+    "string",
+    ""
+   ],
+   [
+    "criticality",
+    "string",
+    ""
+   ],
+   [
+    "service_level",
+    "number",
+    "fraction"
+   ],
+   [
+    "lead_time_mean_days",
+    "number",
+    "days"
+   ],
+   [
+    "lead_time_std_days",
+    "number",
+    "days"
+   ],
+   [
+    "lead_time_source",
+    "string",
+    ""
+   ],
+   [
+    "avg_daily_forecast",
+    "number",
+    "uom/day"
+   ],
+   [
+    "daily_std_nonplanned",
+    "number",
+    "uom/day"
+   ],
+   [
+    "safety_stock_lt_qty",
+    "number",
+    "uom"
+   ],
+   [
+    "safety_stock_source_qty",
+    "number",
+    "uom"
+   ],
+   [
+    "reorder_point_lt_qty",
+    "number",
+    "uom"
+   ],
+   [
+    "position_now_qty",
+    "number",
+    "uom, stock + open POs"
+   ],
+   [
+    "first_below_reorder_date",
+    "string",
+    "date"
+   ],
+   [
+    "pr_date_by_mean_lt",
+    "string",
+    "date"
+   ],
+   [
+    "pr_date_conservative",
+    "string",
+    "date minus one spread"
+   ],
+   [
+    "projected_stockout_date",
+    "string",
+    "date; null = none in 2026"
+   ],
+   [
+    "in_model",
+    "integer",
+    ""
+   ]
+  ],
+  "caveats": "PR dates are predictions. first_below_reorder_date is the first 2026 day projected stock plus all open POs falls to safety stock plus demand over one mean lead time; it may be 2026-01-01 when already below.",
+  "columnar": true
+ },
+ "forecast_series": {
+  "file": "forecast_series.json",
+  "rows": 97,
+  "bytes": 17202,
+  "purpose": "Series list with demand type classified on the training period only, method kept, and the reason for 0-forecast items (obsolete, non-moving, no movement); all stay listed.",
+  "grain": "one row per material (97)",
+  "sources": "Neon (neondb.public) via Context Flow: fact_material_movement parts, fact_maintenance_requirement, dim_shutdown_event, seasonality_input, fact_project_requirement, inventory_classification, dim_material, open POs",
+  "fields": [
+   [
+    "series_id",
+    "string",
+    ""
+   ],
+   [
+    "material_id",
+    "string",
+    ""
+   ],
+   [
+    "material_type",
+    "string",
+    ""
+   ],
+   [
+    "material_group",
+    "string",
+    ""
+   ],
+   [
+    "uom",
+    "string",
+    ""
+   ],
+   [
+    "criticality",
+    "string",
+    ""
+   ],
+   [
+    "movement_class",
+    "string",
+    "rule class"
+   ],
+   [
+    "in_model",
+    "integer",
+    ""
+   ],
+   [
+    "demand_type_backtest",
+    "string",
+    "train 2022-2024"
+   ],
+   [
+    "demand_type_forecast",
+    "string",
+    "train 2022-2025"
+   ],
+   [
+    "xyz_train",
+    "string",
+    "X cv<=0.5, Y<=1, Z>1 on monthly totals, train only"
+   ],
+   [
+    "zero_share",
+    "number",
+    ""
+   ],
+   [
+    "monthly_cv",
+    "number",
+    ""
+   ],
+   [
+    "trend_ratio",
+    "number",
+    "last 365d / prior 365d"
+   ],
+   [
+    "mean_daily_train",
+    "number",
+    "uom/day"
+   ],
+   [
+    "method_used",
+    "string",
+    ""
+   ],
+   [
+    "headline",
+    "integer",
+    "1 = counted in headline (excludes slow-moving and intermittent)"
+   ],
+   [
+    "reason",
+    "string",
+    ""
+   ]
+  ],
+  "caveats": "Demand types: steady, variable, intermittent, declining. Spikes (planned maintenance batches) kept.",
+  "columnar": true
+ },
+ "model_comparison": {
+  "file": "model_comparison.json",
+  "rows": 231,
+  "bytes": 43795,
+  "purpose": "Model and RMSE comparison: Context Flow leaderboard and backtest (daily MAE, WAPE, bias, RMSE) for the model and script baselines per demand type, material group and XYZ class, at 90/180/365 days, on shutdown days, plus the method chosen per demand type and the P10-P90 calibration before and after.",
+  "grain": "one row per section / dimension / value / method",
+  "sources": "Context Flow experiment and forecast-evaluation; Neon daily net consumption; baselines computed by script",
+  "fields": [
+   [
+    "section",
+    "string",
+    ""
+   ],
+   [
+    "dimension",
+    "string",
+    ""
+   ],
+   [
+    "value",
+    "string",
+    ""
+   ],
+   [
+    "method",
+    "string",
+    "model = Context Flow WeightedEnsemble; others are script baselines"
+   ],
+   [
+    "rmse",
+    "number",
+    "uom"
+   ],
+   [
+    "mae",
+    "number",
+    "uom/day"
+   ],
+   [
+    "wape",
+    "number",
+    "fraction"
+   ],
+   [
+    "bias",
+    "number",
+    "fraction, + = over-forecast"
+   ],
+   [
+    "n",
+    "integer",
+    "series-days or months"
+   ]
+  ],
+  "caveats": "Backtest only. WAPE = sum|error| / sum actual. Intermittent series are judged on monthly WAPE and bias.",
+  "columnar": false
+ }
+}
